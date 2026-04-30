@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 96%;
+    --card-elevated: 222 47% 12%;
+    --border: 217 33% 17%;
+    --border-subtle: 217 33% 13%;
+    --muted: 215 25% 27%;
+    --muted-foreground: 215 20% 55%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 213 94% 60%;
+    --accent-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 10%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 160 84% 39%;
+    --radius: 0.5rem;
+    --sidebar-width: 240px;
+    --sidebar-collapsed: 64px;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .score-high {
+    @apply bg-emerald-500/15 text-emerald-400 border border-emerald-500/30;
+  }
+  .score-good {
+    @apply bg-blue-500/15 text-blue-400 border border-blue-500/30;
+  }
+  .score-warn {
+    @apply bg-amber-500/15 text-amber-400 border border-amber-500/30;
+  }
+  .score-bad {
+    @apply bg-red-500/15 text-red-400 border border-red-500/30;
+  }
+  .score-risk {
+    @apply bg-purple-500/15 text-purple-400 border border-purple-500/30;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer select-none;
+    color: hsl(var(--muted-foreground));
+  }
+  .sidebar-item:hover {
+    background: hsl(var(--card-elevated));
+    color: hsl(var(--foreground));
+  }
+  .sidebar-item.active {
+    background: hsl(160 84% 39% / 0.15);
+    color: hsl(160 84% 55%);
+  }
+
+  .kpi-card {
+    @apply rounded-xl border p-5 flex flex-col gap-3;
+    background: hsl(var(--card));
+    border-color: hsl(var(--border));
+  }
+
+  .data-table-row {
+    @apply border-b transition-colors duration-100 cursor-pointer;
+    border-color: hsl(var(--border-subtle));
+  }
+  .data-table-row:hover {
+    background: hsl(var(--card-elevated));
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-150 active:scale-95;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+  .btn-primary:hover {
+    background: hsl(160 84% 45%);
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-150 active:scale-95 border;
+    background: hsl(var(--card-elevated));
+    border-color: hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+  .btn-secondary:hover {
+    background: hsl(var(--muted) / 0.3);
+  }
+
+  .criteria-bar-track {
+    @apply rounded-full h-2 w-full;
+    background: hsl(var(--border));
+  }
+
+  .input-base {
+    @apply w-full rounded-lg px-3 py-2.5 text-sm outline-none transition-all duration-150 border;
+    background: hsl(var(--card-elevated));
+    border-color: hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+  .input-base::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+  .input-base:focus {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(160 84% 39% / 0.15);
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-widest;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 200ms ease forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-pulse-number {
+    animation: pulseNumber 600ms ease;
+  }
+  @keyframes pulseNumber {
+    0% { background-color: transparent; }
+    30% { background-color: hsl(38 92% 50% / 0.2); }
+    100% { background-color: transparent; }
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 99px;
+  }
+}
